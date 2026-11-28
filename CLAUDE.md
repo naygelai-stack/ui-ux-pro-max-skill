@@ -115,6 +115,26 @@ Python 3.x (no external dependencies required)
 
 **Note:** On Windows, use `python` instead of `python3` to run the scripts.
 
+## Change Discipline
+
+Keep diffs minimal: every changed line should trace to the request.
+
+- **CSV data:** edit only the rows and cells involved. Never re-sort rows,
+  reorder or rename columns, re-quote fields, or change encoding/line endings
+  -- a whole-file rewrite hides the real change in the diff. Adding a column
+  means filling it for every row and updating the code that reads it in the
+  same change.
+- **Scripts stay stdlib-only.** Don't add third-party Python dependencies.
+- **New flags or options keep defaults intact:** output with the option unset
+  must stay exactly as before (as the design dials and `--rtl` do). Don't add
+  options, abstractions or configurability that weren't asked for.
+- **Mention, don't fix:** unrelated dead code, typos or bugs noticed in passing
+  go in the summary, not in this diff. Remove only the orphans (imports,
+  helpers) your own change made unused.
+- **Verify before claiming done:** `python3 -m pytest .claude/skills -v` for
+  script changes; `npm --prefix cli run verify:data` for data changes (CSV
+  validation, relevance eval, domain/stack smoke tests, asset sync).
+
 ## Git Workflow
 
 Never push directly to `main`. Always:
